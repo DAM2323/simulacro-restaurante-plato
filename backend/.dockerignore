@@ -1,0 +1,9 @@
+target
+bin
+.git
+.settings
+.classpath
+.project
+.factorypath
+*.md
+*.postman_collection.json

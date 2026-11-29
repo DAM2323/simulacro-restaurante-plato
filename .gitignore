@@ -1,0 +1,6 @@
+# Eclipse workspace (rutas locales, no se sube)
+backend/.metadata/
+# Claude Code
+.claude/
+# Windows
+Thumbs.db

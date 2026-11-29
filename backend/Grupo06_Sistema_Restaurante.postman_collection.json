@@ -1,0 +1,557 @@
+{
+  "info": {
+    "name": "Grupo06 - Sistema Restaurante - Pruebas de alumnos",
+    "description": "Pruebas de los endpoints de registro asignados a cada alumno y de los combos de /api/util. No requiere token. Ejecutar con el backend levantado en baseUrl.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Alumno 1 - Mesa (N04024348 - Chuquisengo Gomez Aldighieri Farid)",
+      "item": [
+        {
+          "name": "Combo estadoMesa - listaEstadoMesa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaEstadoMesa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaEstadoMesa"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idEstadoMesa`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idEstadoMesa', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Registrar (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/url/mesa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "url",
+                "mesa"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estadoMesa\": { \"idDataCatalogo\": {{idEstadoMesa}} },\n  \"numeroMesa\": \"MESA-99\",\n  \"capacidad\": 4,\n  \"ubicacion\": \"Terraza\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200 (registrado)', function () { pm.response.to.have.status(200); });",
+                  "const r = pm.response.json();",
+                  "pm.test('La respuesta trae el id idMesa', function () { pm.expect(r.idMesa).to.be.a('number'); });",
+                  "pm.collectionVariables.set('idMesaCreada', r.idMesa);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alumno 2 - Mesero (N01026940 - Galindo Rivadeneyra Freddy Mauricio)",
+      "item": [
+        {
+          "name": "Combo usuario - listaUsuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaUsuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaUsuarios"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idUsuario`. Texto: `nombreCompleto`. Guarda el primer elemento en la variable `idUsuario`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idUsuario', lista[0].idUsuario); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Registrar (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/url/mesero",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "url",
+                "mesero"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": { \"idUsuario\": {{idUsuario}} },\n  \"codigoMesero\": \"MES-099\",\n  \"turno\": \"Tarde\",\n  \"estado\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200 (registrado)', function () { pm.response.to.have.status(200); });",
+                  "const r = pm.response.json();",
+                  "pm.test('La respuesta trae el id idMesero', function () { pm.expect(r.idMesero).to.be.a('number'); });",
+                  "pm.collectionVariables.set('idMeseroCreado', r.idMesero);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alumno 3 - Plato (N01002352 - Porras Aliano Juan David)",
+      "item": [
+        {
+          "name": "Combo categoria - listaCategoriaPlato",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaCategoriaPlato",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaCategoriaPlato"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idCategoria`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idCategoria', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Registrar (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/url/plato",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "url",
+                "plato"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoria\": { \"idDataCatalogo\": {{idCategoria}} },\n  \"codigo\": \"PLT-99\",\n  \"nombre\": \"Plato de prueba Postman\",\n  \"precio\": 35.00,\n  \"estado\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200 (registrado)', function () { pm.response.to.have.status(200); });",
+                  "const r = pm.response.json();",
+                  "pm.test('La respuesta trae el id idPlato', function () { pm.expect(r.idPlato).to.be.a('number'); });",
+                  "pm.collectionVariables.set('idPlatoCreado', r.idPlato);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alumno 4 - Ingrediente (N04434539 - Rondinel Mendivel Fiorella Naomi)",
+      "item": [
+        {
+          "name": "Combo unidadMedida - listaUnidadDeMedida",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaUnidadDeMedida",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaUnidadDeMedida"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idUnidadMedida`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idUnidadMedida', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Registrar (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/url/ingrediente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "url",
+                "ingrediente"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadMedida\": { \"idDataCatalogo\": {{idUnidadMedida}} },\n  \"nombre\": \"Ingrediente de prueba Postman\",\n  \"stockActual\": 25.50,\n  \"stockMinimo\": 5.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200 (registrado)', function () { pm.response.to.have.status(200); });",
+                  "const r = pm.response.json();",
+                  "pm.test('La respuesta trae el id idIngrediente', function () { pm.expect(r.idIngrediente).to.be.a('number'); });",
+                  "pm.collectionVariables.set('idIngredienteCreado', r.idIngrediente);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alumno 5 - Reserva (N03900209 - Sanchez Montalvo Angelo Jeferson)",
+      "item": [
+        {
+          "name": "Combo usuario - listaUsuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaUsuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaUsuarios"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idUsuario`. Texto: `nombreCompleto`. Guarda el primer elemento en la variable `idUsuario`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idUsuario', lista[0].idUsuario); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combo mesa - listaMesas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaMesas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaMesas"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idMesa`. Texto: `numeroMesa`. Guarda el primer elemento en la variable `idMesa`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idMesa', lista[0].idMesa); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Combo estadoReserva - listaEstadoReserva",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/util/listaEstadoReserva",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "util",
+                "listaEstadoReserva"
+              ]
+            },
+            "description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idEstadoReserva`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+                  "const lista = pm.response.json();",
+                  "pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+                  "if (lista.length > 0) { pm.collectionVariables.set('idEstadoReserva', lista[0].idDataCatalogo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Registrar (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/url/reserva",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "url",
+                "reserva"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": { \"idUsuario\": {{idUsuario}} },\n  \"mesa\": { \"idMesa\": {{idMesa}} },\n  \"estadoReserva\": { \"idDataCatalogo\": {{idEstadoReserva}} },\n  \"fechaReserva\": \"2026-12-01T20:00:00\",\n  \"numeroPersonas\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado 200 (registrado)', function () { pm.response.to.have.status(200); });",
+                  "const r = pm.response.json();",
+                  "pm.test('La respuesta trae el id idReserva', function () { pm.expect(r.idReserva).to.be.a('number'); });",
+                  "pm.collectionVariables.set('idReservaCreada', r.idReserva);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8091",
+      "type": "string"
+    },
+    {
+      "key": "idEstadoMesa",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idUsuario",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idCategoria",
+      "value": "4",
+      "type": "string"
+    },
+    {
+      "key": "idUnidadMedida",
+      "value": "16",
+      "type": "string"
+    },
+    {
+      "key": "idMesa",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "idEstadoReserva",
+      "value": "3",
+      "type": "string"
+    },
+    {
+      "key": "idMesaCreada",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idMeseroCreado",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idPlatoCreado",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idIngredienteCreado",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idReservaCreada",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

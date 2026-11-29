@@ -1,0 +1,43 @@
+.container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+mat-toolbar {
+  margin-bottom: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.chart-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.chart-card mat-card-header {
+  padding: 20px 20px 0 20px;
+}
+
+.chart-card mat-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.chart-container {
+  padding: 20px;
+  height: 400px;
+  position: relative;
+  width: 100%;
+}
+
+.sin-datos {
+  padding: 20px;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 10px; }
+  .chart-container { height: 300px; padding: 10px; }
+}

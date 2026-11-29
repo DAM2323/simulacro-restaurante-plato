@@ -1,0 +1,50 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <mat-icon aria-hidden="true" style="margin-right: 8px;">restaurant_menu</mat-icon>
+    <span role="heading" aria-level="1">Registrar Plato</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms" class="form-grid" autocomplete="off" (ngSubmit)="registrar()" style="margin-top: 20px;">
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Código</mat-label>
+      <input matInput formControlName="codigo" placeholder="Ej. PLT-03" maxlength="20" />
+      @if (getError('codigo')) { <mat-error>{{ getError('codigo') }}</mat-error> }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="nombre" placeholder="Ej. Ají de Gallina" maxlength="100" />
+      @if (getError('nombre')) { <mat-error>{{ getError('nombre') }}</mat-error> }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Precio (S/)</mat-label>
+      <input matInput type="number" step="0.01" min="0" formControlName="precio" placeholder="Ej. 35.00" />
+      @if (getError('precio')) { <mat-error>{{ getError('precio') }}</mat-error> }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Categoría</mat-label>
+      <mat-select formControlName="categoria" placeholder="Seleccione una categoría">
+        @for (c of lstCategorias(); track c.idDataCatalogo) {
+          <mat-option [value]="c.idDataCatalogo">{{ c.descripcion }}</mat-option>
+        }
+      </mat-select>
+      @if (getError('categoria')) { <mat-error>{{ getError('categoria') }}</mat-error> }
+    </mat-form-field>
+
+    <div class="grid-full form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="enviando()">
+        <mat-icon>save</mat-icon>
+        <span>Registrar</span>
+      </button>
+      <button mat-stroked-button type="button" (click)="limpiar()">
+        <mat-icon>clear_all</mat-icon>
+        <span>Limpiar</span>
+      </button>
+    </div>
+
+  </form>
+</div>
